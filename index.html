@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보건고 여울제 카페 | 부산보건고 카페 축제</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua (귀여운 포인트 폰트) & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        display: ['"Jua"', 'sans-serif'],
+                    },
+                    colors: {
+                        pinkmilk: {
+                            50: '#FFF5F8',
+                            100: '#FFE8F0',
+                            200: '#FFD1E1',
+                            300: '#FFB0CC',
+                            400: '#FF8FB1',
+                            500: '#FF6B9D',
+                            600: '#F04E84',
+                        },
+                        cardwhite: '#FFFDFE',
+                        cocoa: {
+                            600: '#7D5A68',
+                            700: '#634350',
+                            800: '#4A2E39',
+                            900: '#361E28',
+                        }
+                    },
+                    boxShadow: {
+                        'pink-soft': '0 10px 25px -5px rgba(255, 107, 157, 0.16), 0 8px 10px -6px rgba(255, 107, 157, 0.1)',
+                        'pink-glow': '0 0 20px rgba(255, 143, 177, 0.35)',
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'float-delayed': 'float 3.5s ease-in-out 1.5s infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-2deg)' },
+                            '50%': { transform: 'rotate(2deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 아기자기한 도트 패턴 배경 */
+        .bg-cute-dots {
+            background-color: #FFF5F8;
+            background-image: radial-gradient(#FFD1E1 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+        /* 지도 iframe 원본 속성 유지 및 모바일 화면 너비 맞춤 */
+        .map-wrapper iframe {
+            width: 100% !important;
+            max-width: 100%;
+            height: 320px;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-pinkmilk-50 text-cocoa-900 font-sans antialiased selection:bg-pinkmilk-200 selection:text-cocoa-900">
+
+    <!-- 상단 네비게이션 바 (순서: 소개할 것 → 리뷰 → 오시는 길 → 문의) -->
+    <header class="sticky top-0 z-50 bg-cardwhite/90 backdrop-blur-md border-b-2 border-dashed border-pinkmilk-200 transition-all">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 로고 영역 -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <span class="text-2xl sm:text-3xl transition-transform group-hover:scale-110">🎀</span>
+                    <span class="font-display text-xl sm:text-2xl text-cocoa-800 tracking-wide">
+                        보건고 <span class="text-pinkmilk-500">여울제</span> 카페
+                    </span>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#menu" class="text-cocoa-700 hover:text-pinkmilk-500 font-bold transition-colors py-2">소개할 것</a>
+                    <a href="#review" class="text-cocoa-700 hover:text-pinkmilk-500 font-bold transition-colors py-2">리뷰</a>
+                    <a href="#location" class="text-cocoa-700 hover:text-pinkmilk-500 font-bold transition-colors py-2">오시는 길</a>
+                    <a href="#contact" class="text-cocoa-700 hover:text-pinkmilk-500 font-bold transition-colors py-2">문의</a>
+                    <a href="#calculator-box" class="bg-pinkmilk-500 hover:bg-pinkmilk-600 text-white font-bold px-4 py-2 rounded-full text-sm shadow-pink-soft transition-all transform hover:-translate-y-0.5">
+                        미리 계산기 🧾
+                    </a>
+                </nav>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-2xl text-pinkmilk-600 bg-pinkmilk-100/70 hover:bg-pinkmilk-200/70 focus:outline-none focus:ring-2 focus:ring-pinkmilk-400" aria-label="메뉴 열기">
+                        <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardwhite border-b-2 border-dashed border-pinkmilk-200 px-4 pt-2 pb-4 space-y-1.5 shadow-pink-soft">
+            <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-bold text-cocoa-800 hover:bg-pinkmilk-100 hover:text-pinkmilk-600">🍓 소개할 것 (메뉴 & 계산기)</a>
+            <a href="#review" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-bold text-cocoa-800 hover:bg-pinkmilk-100 hover:text-pinkmilk-600">💖 리뷰 & 별점 후기</a>
+            <a href="#location" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-bold text-cocoa-800 hover:bg-pinkmilk-100 hover:text-pinkmilk-600">📍 오시는 길</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-bold text-cocoa-800 hover:bg-pinkmilk-100 hover:text-pinkmilk-600">💌 문의하기</a>
+        </div>
+    </header>
+
+    <!-- 0. 첫 화면 (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-pinkmilk-100 via-pinkmilk-50 to-pinkmilk-50 pt-12 pb-16 sm:pt-20 sm:pb-24 border-b-2 border-dashed border-pinkmilk-200">
+        <!-- 귀여운 배경 장식 요소 -->
+        <div class="absolute top-8 left-6 text-4xl sm:text-6xl opacity-30 animate-float select-none pointer-events-none">🩷</div>
+        <div class="absolute bottom-10 right-8 text-4xl sm:text-6xl opacity-30 animate-float-delayed select-none pointer-events-none">🎀</div>
+        <div class="absolute top-1/4 right-10 text-2xl sm:text-4xl opacity-25 animate-pulse select-none pointer-events-none">✨</div>
+        <div class="absolute bottom-1/3 left-10 text-2xl sm:text-3xl opacity-25 animate-bounce select-none pointer-events-none">🍓</div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <!-- 상단 뱃지 -->
+            <div class="inline-flex items-center gap-2 bg-cardwhite border-2 border-dashed border-pinkmilk-300 px-4 py-1.5 rounded-full shadow-pink-soft mb-6">
+                <span class="text-sm">🌸</span>
+                <span class="text-xs sm:text-sm font-bold text-pinkmilk-600 tracking-wide">부산보건고등학교 여울제 특별 부스</span>
+                <span class="text-sm">🌸</span>
+            </div>
+
+            <!-- 메인 타이틀 -->
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl text-cocoa-900 leading-tight mb-4 drop-shadow-xs">
+                보건고 <span class="text-pinkmilk-500">여울제</span> 카페
+            </h1>
+
+            <!-- 핵심 강조 한 줄 문구 -->
+            <div class="inline-block bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 text-white font-display text-xl sm:text-3xl px-7 py-3.5 rounded-full shadow-pink-glow animate-wiggle my-4 border-2 border-white">
+                "올해 마지막 보건고 카페 운영!" 💕
+            </div>
+
+            <!-- 서브 설명 (타겟 독자: 학생, 선생님) -->
+            <p class="mt-4 text-base sm:text-lg text-cocoa-700 max-w-xl mx-auto leading-relaxed font-medium">
+                사랑스러운 <strong class="text-pinkmilk-600">부산보건고 학생 여러분</strong>과 늘 감사한 <strong class="text-pinkmilk-500">선생님들</strong>을 위해<br class="hidden sm:inline">
+                달콤한 복숭아와 상큼한 딸기우유빛 설렘을 가득 담아 준비했어요!
+            </p>
+
+            <!-- CTA 버튼 그룹 -->
+            <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-pinkmilk-500 hover:bg-pinkmilk-600 text-white font-bold rounded-full shadow-pink-soft transition-all transform hover:-translate-y-1 text-base sm:text-lg flex items-center justify-center gap-2">
+                    <span>🍰 달콤한 메뉴 보러가기</span>
+                </a>
+                <a href="#review" class="w-full sm:w-auto px-8 py-4 bg-cardwhite hover:bg-pinkmilk-100 text-pinkmilk-600 border-2 border-dashed border-pinkmilk-300 font-bold rounded-full transition-all text-base sm:text-lg flex items-center justify-center gap-2">
+                    <span>💖 생생 후기 구경하기</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. 소개할 것 (메뉴 소개 & 예상 금액 계산기 섹션) -->
+    <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <!-- 섹션 헤더 -->
+        <div class="text-center mb-12 sm:mb-16">
+            <span class="text-pinkmilk-600 font-bold text-xs sm:text-sm tracking-wider bg-pinkmilk-100 border border-pinkmilk-200 px-4 py-1.5 rounded-full">🎀 YEOWOOL CAFE MENU 🎀</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-cocoa-900 mt-3">소개할 것 · 시그니처 메뉴</h2>
+            <p class="text-cocoa-700 mt-2 text-sm sm:text-base">방문 전 귀여운 메뉴들을 담아 예상 금액을 미리 계산해 보세요!</p>
+        </div>
+
+        <!-- 메뉴 카드 그리드 (3종 - 사진 주소 및 순서 그대로 유지) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            
+            <!-- 메뉴 1: 복숭아 아이스티 -->
+            <div class="bg-cardwhite rounded-3xl p-6 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft hover:shadow-pink-glow hover:border-pinkmilk-500 transition-all flex flex-col justify-between group">
+                <div>
+                    <!-- 상단 태그 -->
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-pinkmilk-100 text-pinkmilk-600 text-xs font-bold px-3 py-1 rounded-full">학생 인기 1위 🍑</span>
+                        <span class="text-xs text-cocoa-700 bg-pinkmilk-50 border border-pinkmilk-200 px-2.5 py-1 rounded-full font-medium">ICE ONLY</span>
+                    </div>
+                    
+                    <!-- 메뉴 이미지 박스 -->
+                    <div class="w-full h-48 bg-pinkmilk-100 rounded-3xl mb-5 relative overflow-hidden border-2 border-pinkmilk-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1687977547426-33ff1d8683d3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="시원한 복숭아 아이스티" onerror="this.onerror=null;this.src='https://placehold.co/600x400/FFE8F0/F04E84?text=Peach+Iced+Tea';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-display text-2xl text-cocoa-900">복숭아 아이스티</h3>
+                        <span class="font-black text-xl text-pinkmilk-600">1,000원</span>
+                    </div>
+                    <p class="text-cocoa-700 text-sm leading-relaxed mb-4">
+                        축제 열기를 한 번에 식혀줄 시원달콤 복숭아 아이스티! 부담 없는 천 원의 행복으로 친구들과 함께 즐겨보세요.
+                    </p>
+                </div>
+
+                <!-- 수량 조절 & 담기 버튼 -->
+                <div class="pt-4 border-t-2 border-dashed border-pinkmilk-100 flex items-center justify-between">
+                    <span class="text-xs font-bold text-cocoa-700">예상 장바구니 🛒</span>
+                    <div class="flex items-center gap-2 bg-pinkmilk-50 p-1 rounded-full border border-pinkmilk-200">
+                        <button type="button" onclick="updateCart('peachTea', -1)" class="w-8 h-8 rounded-full bg-cardwhite text-cocoa-800 font-bold hover:bg-pinkmilk-200 transition-colors flex items-center justify-center shadow-xs" aria-label="복숭아 아이스티 수량 감소">-</button>
+                        <span id="qty-peachTea" class="w-6 text-center font-bold text-cocoa-900 text-sm">0</span>
+                        <button type="button" onclick="updateCart('peachTea', 1)" class="w-8 h-8 rounded-full bg-pinkmilk-500 text-white font-bold hover:bg-pinkmilk-600 transition-colors flex items-center justify-center shadow-xs" aria-label="복숭아 아이스티 수량 증가">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메뉴 2: 딸기 케이크 -->
+            <div class="bg-cardwhite rounded-3xl p-6 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft hover:shadow-pink-glow hover:border-pinkmilk-500 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-pinkmilk-100 text-pinkmilk-600 text-xs font-bold px-3 py-1 rounded-full">선생님 추천 🍓</span>
+                        <span class="text-xs text-cocoa-700 bg-pinkmilk-50 border border-pinkmilk-200 px-2.5 py-1 rounded-full font-medium">수제 디저트</span>
+                    </div>
+
+                    <!-- 메뉴 이미지 박스 -->
+                    <div class="w-full h-48 bg-pinkmilk-100 rounded-3xl mb-5 relative overflow-hidden border-2 border-pinkmilk-100">
+                        <img src="https://images.unsplash.com/photo-1602663491496-73f07481dbea?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="달콤한 딸기 케이크" onerror="this.onerror=null;this.src='https://placehold.co/600x400/FFE8F0/F04E84?text=Strawberry+Cake';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-display text-2xl text-cocoa-900">딸기 케이크</h3>
+                        <span class="font-black text-xl text-pinkmilk-600">4,500원</span>
+                    </div>
+                    <p class="text-cocoa-700 text-sm leading-relaxed mb-4">
+                        부드러운 생크림과 상큼한 겨울 제철 딸기가 듬뿍 올라간 조각 케이크! 한 입 먹는 순간 입안 가득 행복이 퍼집니다.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t-2 border-dashed border-pinkmilk-100 flex items-center justify-between">
+                    <span class="text-xs font-bold text-cocoa-700">예상 장바구니 🛒</span>
+                    <div class="flex items-center gap-2 bg-pinkmilk-50 p-1 rounded-full border border-pinkmilk-200">
+                        <button type="button" onclick="updateCart('strawberryCake', -1)" class="w-8 h-8 rounded-full bg-cardwhite text-cocoa-800 font-bold hover:bg-pinkmilk-200 transition-colors flex items-center justify-center shadow-xs" aria-label="딸기 케이크 수량 감소">-</button>
+                        <span id="qty-strawberryCake" class="w-6 text-center font-bold text-cocoa-900 text-sm">0</span>
+                        <button type="button" onclick="updateCart('strawberryCake', 1)" class="w-8 h-8 rounded-full bg-pinkmilk-500 text-white font-bold hover:bg-pinkmilk-600 transition-colors flex items-center justify-center shadow-xs" aria-label="딸기 케이크 수량 증가">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메뉴 3: 보건고 한정 메뉴 세트 -->
+            <div class="bg-gradient-to-b from-cardwhite to-pinkmilk-100/60 rounded-3xl p-6 border-2 border-pinkmilk-400 shadow-pink-soft hover:shadow-pink-glow transition-all flex flex-col justify-between relative group">
+                <!-- 베스트 뱃지 -->
+                <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md whitespace-nowrap border border-white">
+                    ✨ 여울제 ONLY 한정판 ✨
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-4 mt-1">
+                        <span class="bg-cocoa-800 text-white text-xs font-bold px-3 py-1 rounded-full">환상의 꿀조합 👑</span>
+                        <span class="text-xs text-pinkmilk-600 bg-pinkmilk-100 px-2.5 py-1 rounded-full font-bold">인기 폭발</span>
+                    </div>
+
+                    <!-- 메뉴 이미지 박스 -->
+                    <div class="w-full h-48 bg-pinkmilk-100 rounded-3xl mb-5 relative overflow-hidden border-2 border-pinkmilk-200">
+                        <img src="https://images.unsplash.com/photo-1508737804141-4c3b688e2546?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="보건고 한정 메뉴 세트" onerror="this.onerror=null;this.src='https://placehold.co/600x400/FFD1E1/4A2E39?text=Yeowool+Special+Set';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="font-display text-2xl text-cocoa-900">보건고 한정 세트</h3>
+                        <span class="font-black text-xl text-pinkmilk-600">5,500원</span>
+                    </div>
+                    <p class="text-cocoa-700 text-sm leading-relaxed mb-4">
+                        <strong class="text-cocoa-900">복숭아 아이스티 + 딸기 케이크</strong> 완벽 페어링! 올해 마지막 보건고 카페에서만 만날 수 있는 특별 세트 구성입니다. (선착순 토퍼 증정!)
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t-2 border-dashed border-pinkmilk-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-cocoa-700">예상 장바구니 🛒</span>
+                    <div class="flex items-center gap-2 bg-cardwhite p-1 rounded-full border border-pinkmilk-400">
+                        <button type="button" onclick="updateCart('specialSet', -1)" class="w-8 h-8 rounded-full bg-pinkmilk-50 text-cocoa-800 font-bold hover:bg-pinkmilk-200 transition-colors flex items-center justify-center" aria-label="한정 세트 수량 감소">-</button>
+                        <span id="qty-specialSet" class="w-6 text-center font-bold text-cocoa-900 text-sm">0</span>
+                        <button type="button" onclick="updateCart('specialSet', 1)" class="w-8 h-8 rounded-full bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 text-white font-bold hover:opacity-90 transition-opacity flex items-center justify-center" aria-label="한정 세트 수량 증가">+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 예상 금액 계산기 요약 박스 -->
+        <div id="calculator-box" class="mt-10 bg-cardwhite rounded-3xl p-6 sm:p-8 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🧾</span>
+                        <h3 class="font-display text-xl sm:text-2xl text-cocoa-900">미리 계산해 보는 주문 메모</h3>
+                    </div>
+                    <p id="cart-summary-text" class="text-sm text-cocoa-700 mt-1">
+                        위 메뉴의 <span class="font-bold text-pinkmilk-500">+ 버튼</span>을 눌러 친구·선생님과 함께 먹을 메뉴를 담아보세요!
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between md:justify-end gap-4 pt-4 md:pt-0 border-t-2 border-dashed md:border-t-0 border-pinkmilk-100">
+                    <div class="text-left md:text-right">
+                        <span class="text-xs text-cocoa-700 block">총 예상 결제 금액</span>
+                        <span id="total-price" class="font-display text-2xl sm:text-3xl text-pinkmilk-600">0원</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="resetCart()" class="px-4 py-2.5 rounded-full bg-pinkmilk-100 hover:bg-pinkmilk-200 text-cocoa-800 font-bold text-sm transition-colors">
+                            초기화
+                        </button>
+                        <button type="button" onclick="copyOrderMemo()" class="px-5 py-2.5 rounded-full bg-pinkmilk-500 hover:bg-pinkmilk-600 text-white font-bold text-sm transition-colors flex items-center gap-1.5 shadow-xs">
+                            <span>📋 메모 복사</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 리뷰 섹션 (신규 배치: 학생·선생님 방문 후기 & 별점 작성 보드) -->
+    <section id="review" class="py-16 sm:py-24 bg-cute-dots border-y-2 border-dashed border-pinkmilk-200 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-pinkmilk-600 font-bold text-xs sm:text-sm tracking-wider bg-cardwhite border border-pinkmilk-200 px-4 py-1.5 rounded-full shadow-xs">💖 REAL VISIT REVIEWS 💖</span>
+                <h2 class="font-display text-3xl sm:text-4xl text-cocoa-900 mt-3">학생·선생님 생생 리뷰</h2>
+                <p class="text-cocoa-700 mt-2 text-sm sm:text-base">여울제 카페를 다녀간 친구들과 선생님들의 달콤한 후기를 확인하고 남겨보세요!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- 왼쪽: 리뷰 작성 카드 (5칸) -->
+                <div class="lg:col-span-5 bg-cardwhite rounded-3xl p-6 sm:p-7 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">✍️</span>
+                        <h3 class="font-display text-xl text-cocoa-900">나도 달콤 리뷰 남기기</h3>
+                    </div>
+
+                    <form id="review-form" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="review-role" class="block text-xs font-bold text-cocoa-800 mb-1">방문자 구분</label>
+                                <select id="review-role" class="w-full px-3.5 py-2.5 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                                    <option value="학생">🎓 보건고 학생</option>
+                                    <option value="선생님">🍎 보건고 선생님</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="review-menu" class="block text-xs font-bold text-cocoa-800 mb-1">먹어본 메뉴</label>
+                                <select id="review-menu" class="w-full px-3.5 py-2.5 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                                    <option value="보건고 한정 세트">👑 보건고 한정 세트</option>
+                                    <option value="복숭아 아이스티">🍑 복숭아 아이스티</option>
+                                    <option value="딸기 케이크">🍓 딸기 케이크</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="review-author" class="block text-xs font-bold text-cocoa-800 mb-1">닉네임 / 학년반</label>
+                                <input type="text" id="review-author" placeholder="예: 1학년 2반 딸기러버" class="w-full px-3.5 py-2.5 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 text-sm placeholder-cocoa-600/40 focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                            </div>
+                            <div>
+                                <label for="review-rating" class="block text-xs font-bold text-cocoa-800 mb-1">달콤 별점</label>
+                                <select id="review-rating" class="w-full px-3.5 py-2.5 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-pinkmilk-600 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                                    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5.0)</option>
+                                    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4.0)</option>
+                                    <option value="⭐⭐⭐">⭐⭐⭐ (3.0)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="review-text" class="block text-xs font-bold text-cocoa-800 mb-1">솔직한 맛 후기 <span class="text-pinkmilk-500">*</span></label>
+                            <textarea id="review-text" rows="3" required placeholder="예: 복숭아 아이스티랑 딸기 케이크 조합이 진짜 미쳤어요! 부스 분위기도 너무 예뻐요 💕" class="w-full px-3.5 py-2.5 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 text-sm placeholder-cocoa-600/40 focus:outline-none focus:ring-2 focus:ring-pinkmilk-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 hover:from-pinkmilk-600 hover:to-pinkmilk-500 text-white font-bold rounded-full shadow-pink-soft transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            🎀 리뷰 카드 등록하기
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 오른쪽: 실시간 리뷰 카드 보드 (7칸) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="font-display text-lg text-cocoa-900 flex items-center gap-1.5">
+                            <span>🍓</span> 방금 올라온 따끈따끈 후기
+                        </span>
+                        <span class="text-xs font-bold text-pinkmilk-600 bg-cardwhite px-3 py-1 rounded-full border border-pinkmilk-200">
+                            평균 만족도 5.0 💕
+                        </span>
+                    </div>
+
+                    <div id="review-board" class="space-y-3.5">
+                        <!-- 기본 예시 리뷰 1 -->
+                        <div class="bg-cardwhite p-5 rounded-3xl border-2 border-pinkmilk-200 shadow-xs">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-cocoa-900">🎓 2학년 4반 복숭아공주</span>
+                                    <span class="text-xs font-bold bg-pinkmilk-100 text-pinkmilk-600 px-2.5 py-0.5 rounded-full">👑 보건고 한정 세트</span>
+                                </div>
+                                <span class="text-xs tracking-tighter">⭐⭐⭐⭐⭐</span>
+                            </div>
+                            <p class="text-sm text-cocoa-700 leading-relaxed">
+                                올해 마지막 보건고 카페라니 너무 아쉬워요 ㅠㅠ 복숭아 아이스티 시원달콤하고 딸기 케이크 생크림이 입에서 살살 녹아요! 꼭 세트로 드세요 강추!!
+                            </p>
+                        </div>
+
+                        <!-- 기본 예시 리뷰 2 -->
+                        <div class="bg-cardwhite p-5 rounded-3xl border-2 border-pinkmilk-200 shadow-xs">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-cocoa-900">🍎 3학년부 담임선생님</span>
+                                    <span class="text-xs font-bold bg-pinkmilk-100 text-pinkmilk-600 px-2.5 py-0.5 rounded-full">🍓 딸기 케이크</span>
+                                </div>
+                                <span class="text-xs tracking-tighter">⭐⭐⭐⭐⭐</span>
+                            </div>
+                            <p class="text-sm text-cocoa-700 leading-relaxed">
+                                학생들이 정성껏 준비한 티가 팍팍 납니다. 부스 인테리어도 분홍분홍하고 아기자기해서 사진 찍기 딱 좋네요. 선생님들도 오후에 또 방문할게요!
+                            </p>
+                        </div>
+
+                        <!-- 기본 예시 리뷰 3 -->
+                        <div class="bg-cardwhite p-5 rounded-3xl border-2 border-pinkmilk-200 shadow-xs">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-cocoa-900">🎓 1학년 1반 아이스티헌터</span>
+                                    <span class="text-xs font-bold bg-pinkmilk-100 text-pinkmilk-600 px-2.5 py-0.5 rounded-full">🍑 복숭아 아이스티</span>
+                                </div>
+                                <span class="text-xs tracking-tighter">⭐⭐⭐⭐⭐</span>
+                            </div>
+                            <p class="text-sm text-cocoa-700 leading-relaxed">
+                                천 원에 이 퀄리티면 반칙 아닌가요?! 축제 돌아다니다 목말랐는데 한 잔 마시고 피로가 싹 풀렸습니다 최고최고 👍
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 오시는 길 섹션 (교내 안내도 + 부산광역시 영도구 절영로 163 반응형 지도 포함) -->
+    <section id="location" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-pinkmilk-600 font-bold text-xs sm:text-sm tracking-wider bg-pinkmilk-100 border border-pinkmilk-200 px-4 py-1.5 rounded-full">📍 LOCATION & HOURS 📍</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-cocoa-900 mt-3">오시는 길 & 운영 안내</h2>
+            <p class="text-cocoa-700 mt-2 text-sm sm:text-base">달콤한 복숭아와 딸기 향기를 따라 분홍빛 부스로 찾아오세요!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <!-- 약도 일러스트 카드 -->
+            <div class="bg-cardwhite rounded-3xl p-6 sm:p-8 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display text-xl text-cocoa-900">🏫 부산보건고등학교 교내 안내도</span>
+                        <span class="text-xs font-bold bg-pinkmilk-100 text-pinkmilk-600 px-3 py-1 rounded-full">여울제 특별 부스</span>
+                    </div>
+                    
+                    <!-- 아기자기한 교내 약도 그래픽 -->
+                    <div class="bg-pinkmilk-50 rounded-3xl p-5 border-2 border-pinkmilk-200/80 relative overflow-hidden">
+                        <div class="grid grid-cols-3 gap-3 text-center text-xs sm:text-sm font-bold">
+                            <div class="bg-cardwhite text-cocoa-700 py-4 px-2 rounded-2xl border border-pinkmilk-200">
+                                운동장 방향<br><span class="text-xs font-normal">축제 메인 무대</span>
+                            </div>
+                            <div class="col-span-2 bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 text-white py-4 px-3 rounded-2xl shadow-pink-soft animate-pulse flex flex-col items-center justify-center">
+                                <span class="text-base sm:text-lg font-display">🎀 보건고 여울제 카페 🍓</span>
+                                <span class="text-xs font-normal opacity-95 mt-0.5">본관 1층 중앙 현관 앞 특별 부스</span>
+                            </div>
+                            <div class="col-span-3 bg-cardwhite text-cocoa-800 py-3 px-4 rounded-2xl border-2 border-dashed border-pinkmilk-300 flex items-center justify-center gap-2">
+                                <span>⬆️</span>
+                                <span>정문에서 들어오셔서 중앙 계단 왼쪽 분홍 풍선을 봐주세요!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-start gap-3 bg-pinkmilk-100/70 p-4 rounded-2xl border border-pinkmilk-200">
+                    <span class="text-xl">💡</span>
+                    <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">
+                        <strong>찾아오는 꿀팁:</strong> 분홍색 하트 풍선 아치가 설치된 부스를 찾아주세요! 점심시간 직후에는 대기 줄이 있을 수 있으니 위에서 미리 주문 메모를 복사해 오시면 더욱 빠르게 받으실 수 있어요.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 상세 정보 카드 -->
+            <div class="bg-cardwhite rounded-3xl p-6 sm:p-8 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft flex flex-col justify-between space-y-6">
+                <div class="space-y-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pinkmilk-100 text-pinkmilk-600 flex items-center justify-center text-2xl shrink-0">📍</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa-900 text-base sm:text-lg">운영 장소</h4>
+                            <p class="text-cocoa-700 text-sm sm:text-base mt-0.5">부산보건고등학교 교내 여울제 카페 부스 (본관 1층)</p>
+                            <p class="text-xs sm:text-sm text-pinkmilk-600 font-medium mt-0.5">주소: 부산광역시 영도구 절영로 163</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pinkmilk-100 text-pinkmilk-600 flex items-center justify-center text-2xl shrink-0">⏰</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa-900 text-base sm:text-lg">운영 시간</h4>
+                            <p class="text-cocoa-700 text-sm sm:text-base mt-0.5">여울제 축제 당일 10:00 ~ 15:30</p>
+                            <p class="text-xs text-pinkmilk-600 font-bold mt-1">※ 준비된 재료 소진 시 조기 마감될 수 있습니다!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pinkmilk-100 text-pinkmilk-600 flex items-center justify-center text-2xl shrink-0">🎓</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa-900 text-base sm:text-lg">이용 대상</h4>
+                            <p class="text-cocoa-700 text-sm sm:text-base mt-0.5">부산보건고등학교 재학생 및 교직원 선생님 누구나</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t-2 border-dashed border-pinkmilk-100 text-center">
+                    <span class="inline-block text-xs font-bold text-pinkmilk-600 bg-pinkmilk-50 border border-pinkmilk-200 px-4 py-2 rounded-full">
+                        🌱 일회용품 줄이기를 위해 개인 텀블러 지참도 환영합니다!
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 지도 영역 (부산광역시 영도구 절영로 163 - 휴대폰 화면 너비 맞춤 유지) -->
+        <div class="mt-8 bg-cardwhite rounded-3xl p-4 sm:p-6 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🗺️</span>
+                    <h3 class="font-display text-lg sm:text-xl text-cocoa-900">학교 위치 지도</h3>
+        <!-- 지도 영역 (전달받은 iframe 코드 원본 유지 + 모바일 화면 너비 맞춤) -->
+        <div class="mt-8 bg-cardwhite rounded-3xl p-4 sm:p-6 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🗺️</span>
+                    <h3 class="font-display text-lg sm:text-xl text-cocoa-900">학교 위치 지도</h3>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-pinkmilk-600 bg-pinkmilk-50 border border-pinkmilk-200 px-3.5 py-1 rounded-full self-start sm:self-auto">
+                    부산광역시 영도구 절영로 163
+                </span>
+            </div>
+            <div class="map-wrapper w-full max-w-full overflow-hidden rounded-3xl border-2 border-pinkmilk-200">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e91c8949b929%3A0x722c78b02531e2f8!2z67aA7IKw67O06rG06rOg65Ox7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1797385905691!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 문의 섹션 (운영진 연락 안내 및 문의/응원 남기기) -->
+    <section id="contact" class="py-16 sm:py-24 bg-pinkmilk-100/50 border-t-2 border-dashed border-pinkmilk-200 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-pinkmilk-600 font-bold text-xs sm:text-sm tracking-wider bg-cardwhite border border-pinkmilk-200 px-4 py-1.5 rounded-full">💌 CONTACT & CHEER 💌</span>
+                <h2 class="font-display text-3xl sm:text-4xl text-cocoa-900 mt-3">문의 및 응원 한마디</h2>
+                <p class="text-cocoa-700 mt-2 text-sm sm:text-base">궁금한 점이나 카페 운영팀에게 전하고 싶은 응원을 남겨주세요!</p>
+            </div>
+
+            <div class="bg-cardwhite rounded-3xl p-6 sm:p-10 border-2 border-dashed border-pinkmilk-300 shadow-pink-soft">
+                <!-- 문의 안내 뱃지 -->
+                <div class="flex flex-wrap gap-2 justify-center mb-6 pb-6 border-b-2 border-dashed border-pinkmilk-100">
+                    <span class="text-xs sm:text-sm bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-800 px-4 py-1.5 rounded-full font-medium">
+                        👩‍🍳 운영: <strong class="text-pinkmilk-600">부산보건고 여울제 카페 추진단</strong>
+                    </span>
+                    <span class="text-xs sm:text-sm bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-800 px-4 py-1.5 rounded-full font-medium">
+                        💬 교내 문의: <strong class="text-pinkmilk-600">학생회실 및 축제 안내 부스</strong>
+                    </span>
+                </div>
+
+                <!-- 문의/응원 폼 (외부 DB 미사용, 화면 내 즉각 반영) -->
+                <form id="contact-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sender-role" class="block text-sm font-bold text-cocoa-800 mb-1.5">구분</label>
+                            <select id="sender-role" class="w-full px-4 py-3 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 font-medium focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                                <option value="학생">🎓 부산보건고 학생</option>
+                                <option value="선생님">🍎 부산보건고 선생님</option>
+                                <option value="기타">✨ 방문객</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sender-name" class="block text-sm font-bold text-cocoa-800 mb-1.5">학년/반 또는 성함 (선택)</label>
+                            <input type="text" id="sender-name" placeholder="예: 2학년 3반 김보건 / 익명" class="w-full px-4 py-3 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 placeholder-cocoa-600/40 focus:outline-none focus:ring-2 focus:ring-pinkmilk-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message-content" class="block text-sm font-bold text-cocoa-800 mb-1.5">문의 내용 또는 응원 메시지 <span class="text-pinkmilk-500">*</span></label>
+                        <textarea id="message-content" rows="3" required placeholder="예: 딸기 케이크 2개 예약 가능할까요? 올해 마지막 카페 운영 화이팅입니다! 🩷🍓" class="w-full px-4 py-3 rounded-2xl bg-pinkmilk-50 border border-pinkmilk-200 text-cocoa-900 placeholder-cocoa-600/40 focus:outline-none focus:ring-2 focus:ring-pinkmilk-400"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-pinkmilk-500 to-pinkmilk-400 hover:from-pinkmilk-600 hover:to-pinkmilk-500 text-white font-bold rounded-full shadow-pink-soft transition-all transform hover:-translate-y-0.5 text-base">
+                        💌 카페 운영팀에게 메시지 보내기
+                    </button>
+                </form>
+
+                <!-- 실시간 방명록/메시지 보드 (메모리 상태 표시) -->
+                <div class="mt-8 pt-6 border-t-2 border-dashed border-pinkmilk-100">
+                    <h4 class="font-display text-lg text-cocoa-900 mb-3 flex items-center gap-2">
+                        <span>📌</span> 방금 도착한 여울제 카페 문의·응원 메모
+                    </h4>
+                    <div id="message-board" class="space-y-2.5">
+                        <!-- 기본 예시 메시지 2개 -->
+                        <div class="bg-pinkmilk-50 p-4 rounded-2xl border border-pinkmilk-200 text-sm">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-pinkmilk-600">🎓 부산보건고 학생</span>
+                                <span class="text-xs text-cocoa-600/70">방금 전</span>
+                            </div>
+                            <p class="text-cocoa-800">복숭아 아이스티 천 원 실화인가요?! 친구들이랑 점심시간에 바로 달려갈게요!! 🍑💕</p>
+                        </div>
+                        <div class="bg-pinkmilk-50 p-4 rounded-2xl border border-pinkmilk-200 text-sm">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-pinkmilk-500">🍎 부산보건고 선생님</span>
+                                <span class="text-xs text-cocoa-600/70">방금 전</span>
+                            </div>
+                            <p class="text-cocoa-800">올해 마지막 여울제 카페 준비하느라 고생 많았습니다. 보건고 한정 세트 꼭 먹으러 갈게요! 🍰🎀</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-cocoa-900 text-pinkmilk-100 py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-display text-2xl text-white mb-2">
+                🎀 보건고 <span class="text-pinkmilk-400">여울제</span> 카페 🍓
+            </div>
+            <p class="text-sm text-pinkmilk-200 mb-4">
+                올해 마지막 보건고 카페 운영! · 부산보건고등학교 학생 및 교직원 축제 특별 부스
+            </p>
+            <p class="text-xs text-pinkmilk-200/50">
+                © Busan Health High School Yeowool Festival Cafe. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 토스트 알림창 (alert 대체용) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 translate-y-24 opacity-0 transition-all duration-300 z-50 bg-pinkmilk-600 text-white px-6 py-3.5 rounded-full shadow-pink-glow flex items-center gap-2.5 text-sm font-bold max-w-[90vw] border-2 border-white">
+        <span id="toast-icon">💖</span>
+        <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <!-- JavaScript (순수 메모리 상태 및 인터랙션 처리) -->
+    <script>
+        // 1. 모바일 네비게이션 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIconOpen.classList.add('hidden');
+                menuIconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 2. 토스트 메시지 유틸리티 (alert 미사용)
+        let toastTimeout;
+        function showToast(message, icon = '💖') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.textContent = icon;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // 3. 메뉴 예상 금액 계산기 (메모리 상태만 사용)
+        const menuData = {
+            peachTea: { name: '복숭아 아이스티', price: 1000, qty: 0 },
+            strawberryCake: { name: '딸기 케이크', price: 4500, qty: 0 },
+            specialSet: { name: '보건고 한정 세트', price: 5500, qty: 0 }
+        };
+
+        function updateCart(itemKey, change) {
+            const item = menuData[itemKey];
+            if (!item) return;
+
+            const nextQty = item.qty + change;
+            if (nextQty < 0) return;
+
+            item.qty = nextQty;
+            document.getElementById(`qty-${itemKey}`).textContent = item.qty;
+            renderCartSummary();
+        }
+
+        function resetCart() {
+            Object.keys(menuData).forEach(key => {
+                menuData[key].qty = 0;
+                document.getElementById(`qty-${key}`).textContent = '0';
+            });
+            renderCartSummary();
+            showToast('예상 장바구니를 초기화했어요.', '🧹');
+        }
+
+        function renderCartSummary() {
+            let total = 0;
+            const selectedItems = [];
+
+            Object.values(menuData).forEach(item => {
+                if (item.qty > 0) {
+                    total += item.price * item.qty;
+                    selectedItems.push(`${item.name} ${item.qty}개`);
+                }
+            });
+
+            document.getElementById('total-price').textContent = `${total.toLocaleString()}원`;
+            const summaryText = document.getElementById('cart-summary-text');
+
+            if (selectedItems.length === 0) {
+                summaryText.innerHTML = '위 메뉴의 <span class="font-bold text-pinkmilk-500">+ 버튼</span>을 눌러 친구·선생님과 함께 먹을 메뉴를 담아보세요!';
+            } else {
+                summaryText.innerHTML = `<strong class="text-cocoa-900">선택 메뉴:</strong> ${selectedItems.join(', ')}`;
+            }
+        }
+
+        function copyOrderMemo() {
+            let total = 0;
+            const lines = [];
+            Object.values(menuData).forEach(item => {
+                if (item.qty > 0) {
+                    total += item.price * item.qty;
+                    lines.push(`- ${item.name} x ${item.qty}개 (${(item.price * item.qty).toLocaleString()}원)`);
+                }
+            });
+
+            if (lines.length === 0) {
+                showToast('먼저 메뉴 수량을 담아주세요!', '🍑');
+                return;
+            }
+
+            const memoText = `[보건고 여울제 카페 주문 메모]\n${lines.join('\n')}\n총 예상 금액: ${total.toLocaleString()}원`;
+
+            // iFrame 환경 호환 클립보드 복사
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = memoText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('주문 메모가 클립보드에 복사되었어요!', '📋');
+            } catch (err) {
+                showToast('메모 복사에 실패했어요. 화면을 캡처해 주세요!', '⚠️');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // 4. 리뷰 폼 제출 처리 (현재 세션 화면 내 즉시 반영)
+        const reviewForm = document.getElementById('review-form');
+        const reviewBoard = document.getElementById('review-board');
+
+        reviewForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const role = document.getElementById('review-role').value;
+            const menuName = document.getElementById('review-menu').value;
+            const authorInput = document.getElementById('review-author').value.trim();
+            const rating = document.getElementById('review-rating').value;
+            const reviewText = document.getElementById('review-text').value.trim();
+
+            if (!reviewText) {
+                showToast('리뷰 내용을 입력해 주세요!', '✍️');
+                return;
+            }
+
+            const roleIcon = role === '학생' ? '🎓' : '🍎';
+            const displayAuthor = authorInput ? `${roleIcon} ${authorInput}` : `${roleIcon} 부산보건고 ${role}`;
+            const menuIcon = menuName === '복숭아 아이스티' ? '🍑' : (menuName === '딸기 케이크' ? '🍓' : '👑');
+
+            // XSS 방지를 위한 안전한 DOM 생성
+            const card = document.createElement('div');
+            card.className = 'bg-pinkmilk-100/70 p-5 rounded-3xl border-2 border-pinkmilk-400 shadow-pink-soft transition-all';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex flex-wrap justify-between items-center gap-2 mb-2';
+
+            const leftGroup = document.createElement('div');
+            leftGroup.className = 'flex items-center gap-2';
+
+            const authorSpan = document.createElement('span');
+            authorSpan.className = 'font-bold text-sm text-cocoa-900';
+            authorSpan.textContent = displayAuthor;
+
+            const menuBadge = document.createElement('span');
+            menuBadge.className = 'text-xs font-bold bg-cardwhite text-pinkmilk-600 px-2.5 py-0.5 rounded-full border border-pinkmilk-200';
+            menuBadge.textContent = `${menuIcon} ${menuName}`;
+
+            const ratingSpan = document.createElement('span');
+            ratingSpan.className = 'text-xs tracking-tighter';
+            ratingSpan.textContent = rating;
+
+            const bodyP = document.createElement('p');
+            bodyP.className = 'text-sm text-cocoa-800 leading-relaxed';
+            bodyP.textContent = reviewText;
+
+            leftGroup.appendChild(authorSpan);
+            leftGroup.appendChild(menuBadge);
+            topRow.appendChild(leftGroup);
+            topRow.appendChild(ratingSpan);
+            card.appendChild(topRow);
+            card.appendChild(bodyP);
+
+            reviewBoard.insertBefore(card, reviewBoard.firstChild);
+
+            document.getElementById('review-author').value = '';
+            document.getElementById('review-text').value = '';
+            showToast('소중한 리뷰가 등록되었어요! 감사합니다 💕', '🎀');
+        });
+
+        // 5. 문의 & 응원 남기기 폼 제출 처리 (현재 세션 화면 내 즉시 반영)
+        const contactForm = document.getElementById('contact-form');
+        const messageBoard = document.getElementById('message-board');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const role = document.getElementById('sender-role').value;
+            const nameInput = document.getElementById('sender-name').value.trim();
+            const contentInput = document.getElementById('message-content').value.trim();
+
+            if (!contentInput) {
+                showToast('문의 또는 응원 내용을 입력해 주세요!', '✍️');
+                return;
+            }
+
+            const roleIcon = role === '학생' ? '🎓' : (role === '선생님' ? '🍎' : '✨');
+            const displayAuthor = nameInput ? `${roleIcon} ${nameInput} (${role})` : `${roleIcon} 부산보건고 ${role}`;
+
+            // XSS 방지를 위한 안전한 DOM 생성
+            const card = document.createElement('div');
+            card.className = 'bg-pinkmilk-100/80 p-4 rounded-2xl border-2 border-pinkmilk-300 text-sm transition-all';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'flex justify-between items-center mb-1';
+
+            const authorSpan = document.createElement('span');
+            authorSpan.className = 'font-bold text-pinkmilk-600';
+            authorSpan.textContent = displayAuthor;
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'text-xs text-cocoa-600 font-medium';
+            timeSpan.textContent = '방금 작성됨 ✨';
+
+            const bodyP = document.createElement('p');
+            bodyP.className = 'text-cocoa-900';
+            bodyP.textContent = contentInput;
+
+            headerDiv.appendChild(authorSpan);
+            headerDiv.appendChild(timeSpan);
+            card.appendChild(headerDiv);
+            card.appendChild(bodyP);
+
+            // 보드 최상단에 추가
+            messageBoard.insertBefore(card, messageBoard.firstChild);
+
+            // 폼 초기화 및 토스트 피드백
+            document.getElementById('sender-name').value = '';
+            document.getElementById('message-content').value = '';
+            showToast('소중한 메시지가 카페 운영팀 보드에 등록되었어요!', '💌');
+        });
+    </script>
+</body>
+</html>
